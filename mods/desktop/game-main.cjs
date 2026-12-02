@@ -1,0 +1,2 @@
+const {app,BrowserWindow}=require('electron');const path=require('node:path');
+app.whenReady().then(()=>{const w=new BrowserWindow({width:1000,height:800,autoHideMenuBar:true,webPreferences:{nodeIntegration:false,contextIsolation:true,sandbox:true}});w.webContents.setWindowOpenHandler(()=>({action:'deny'}));w.webContents.on('will-navigate',(e,url)=>{if(!url.startsWith('file:'))e.preventDefault();});w.loadFile(path.join(__dirname,require('./package.json').developer?'developer.html':'game.html'));});app.on('window-all-closed',()=>app.quit());

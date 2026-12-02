@@ -71,9 +71,7 @@ function FindTool(options) {
 			id: "SPR",
 			icon: "sprite",
 			getIdList: function() {
-				var idList = sortedSpriteIdList();
-				idList.splice(idList.indexOf("A"), 1);
-				return idList;
+				return Bitsy2NPCEditor.list(false);
 			},
 			getCategoryName: function() {
 				return localization.GetStringOrFallback("sprite_label", "sprite");
@@ -99,6 +97,20 @@ function FindTool(options) {
 			},
 			renderer: spriteThumbnailRenderer,
 		},
+		{
+            id: "NPC",
+            icon: "shitsy_npc",
+            getIdList: function() { return Bitsy2NPCEditor.list(true); },
+            getCategoryName: function() { return "NPC"; },
+            getItemName: function(id) { return sprite[id].name; },
+            getItemDescription: function(id, short) { return "NPC " + id; },
+            isItemSelected: function(id) { return drawing.type === TileType.Sprite && drawing.id === id; },
+            openTool: function(id) {
+                Bitsy2NPCEditor.select(id);
+                showPanel("paintPanel", "findPanel");
+            },
+            renderer: spriteThumbnailRenderer,
+        },
 		{
 			id: "ITM",
 			icon: "item",

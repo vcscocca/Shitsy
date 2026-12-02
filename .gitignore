@@ -15,3 +15,16 @@ dist/*
 build/*
 cache/*
 experiments/node_modules/*
+
+# Shitsy private data and build output
+/mods/baselines/
+*.bitsy2
+*.zip
+*.exe
+*.dll
+*.log
+.env
+.env.*
+**/samjs.min.js
+**/samjs.js
+/Shitsy*/

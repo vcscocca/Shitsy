@@ -1,0 +1,31 @@
+/* Editor-only theme. Never applied to game canvases or exported documents. */
+:root {
+ --sh-bg:#191920; --sh-panel:#252530; --sh-control:#343440; --sh-accent:#8176bd; --sh-text:#e3e1ef; --sh-border:#53536a; --sh-selected-text:#fff; --sh-field:#1e1e28;
+ --bitsy-color-main-1:var(--sh-panel); --bitsy-color-main-2:var(--sh-text); --bitsy-color-accent-1:var(--sh-control); --bitsy-color-accent-2:var(--sh-bg); --bitsy-color-neutral-1:var(--sh-field); --bitsy-color-neutral-2:var(--sh-border);
+}
+html { color-scheme:dark; scrollbar-color:var(--sh-accent) var(--sh-panel); }
+html.sh-light {color-scheme:light;}
+.bitsy-card {border:1px solid var(--sh-border); border-bottom:2px solid var(--sh-accent); border-radius:6px;}
+.bitsy-card-titlebar {border-bottom:1px solid var(--sh-border);}
+#topbar {border-color:var(--sh-border);}
+#bitsyTitle {font-weight:800; letter-spacing:-.03em;}
+button:not(:disabled):hover, input[type=radio]+label:hover,input[type=checkbox]+label:hover {box-shadow:inset 0 0 0 1px var(--sh-accent);cursor:pointer;}
+button:focus-visible,select:focus-visible,input:focus-visible {outline:2px solid var(--sh-accent);outline-offset:1px;}
+input:checked+label,.controlBox input:checked+label,button:active,.bitsy-thumbnail.bitsy-thumbnail-selected .bitsy-menu-label,.controlBox .cancelButton,.b2-map-active {background:var(--sh-accent)!important;color:var(--sh-selected-text)!important;}
+.bitsy-thumbnail.bitsy-thumbnail-selected .bitsy-thumbnail-image-container {border-color:var(--sh-accent);}
+input[type=text]:not([readonly]),input[type=text]:focus:not([readonly]),input[type=number],select {background:var(--sh-field);color:var(--sh-text);border:1px solid var(--sh-border);border-radius:4px;}
+select {max-width:100%;}
+
+.b2-map-viewport {background:var(--sh-panel);border-color:var(--sh-border);}
+.b2-map-active {background:var(--sh-accent)!important;}
+#shitsyAppearance {gap:9px;white-space:normal;}
+#shitsyAppearance .sh-row {display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;}
+#shitsyAppearance input[type=color] {width:40px;height:28px;padding:0;border:1px solid var(--sh-border);background:var(--sh-field);}
+#shitsyAppearance .sh-hex {width:90px;flex-grow:0;}
+#shitsyAppearance .sh-note {font-size:.85em;line-height:1.4;}
+#shitsyAppearance .sh-error {color:#e67e80;min-height:1em;}
+.bitsy-thumbnail .bitsy-menu-label {text-overflow:ellipsis;max-width:100%;}
+
+/* Exact user-drawn logo, tinted by the live editor accent. */
+.shitsy-theme-logo { color:var(--sh-accent); display:inline-block; vertical-align:middle; flex-shrink:0; aspect-ratio:1; }
+#bitsyLogo.shitsy-theme-logo { height:auto; }

@@ -849,6 +849,7 @@ var Environment = function() {
 	// sound
 	functionMap["tune"] = tuneFunc;
 	functionMap["blip"] = blipFunc;
+	if (typeof Bitsy2NPCActions !== "undefined") Bitsy2NPCActions.register(functionMap);
 
 	// legacy
 	functionMap["clr1"] = color1Func;

@@ -30,7 +30,7 @@ function nextTileId() {
 }
 
 function nextSpriteId() {
-	return nextObjectId( sortedSpriteIdList() );
+	return nextObjectId( sortedBase36IdList(sprite) );
 }
 
 function nextItemId() {
@@ -61,7 +61,7 @@ function sortedTileIdList() {
 }
 
 function sortedSpriteIdList() {
-	return sortedBase36IdList( sprite );
+	return sortedBase36IdList( sprite ).filter(function(id) { return !Bitsy2Sprites.isInstance(id); });
 }
 
 function sortedItemIdList() {
@@ -1386,6 +1386,7 @@ function togglePlayMode(e) {
 }
 
 function on_play_mode() {
+	if (Bitsy2.play()) return;
 	isPlayMode = true;
 
 	if (document.getElementById("roomPanel").style.display === "none") {
@@ -1410,6 +1411,7 @@ function on_play_mode() {
 }
 
 function on_edit_mode() {
+	if (Bitsy2.stop()) return;
 	isPlayMode = false;
 
 	document.getElementById("appRoot").classList.remove("bitsy-playmode");

@@ -1,0 +1,5 @@
+All 16 source automated test suites passed on the Linux build host.
+New release suite tests bounded history, undo/redo branching and reset, portable package filesystem layout for standard/developer/editor, license retention and overwrite protection using a synthetic Electron executable.
+Release Test Lab and Maze candidate parsed using the actual Bitsy world parser; all 9 rooms and exit targets present in each. Embedded generated scripts passed JavaScript syntax checks.
+The original Maze baseline compared byte-for-byte identical with original uploaded HTML.
+No Windows GUI execution, installer execution, end-to-end history UI test, SAM audio playback, or full game playthrough was performed in the build environment.

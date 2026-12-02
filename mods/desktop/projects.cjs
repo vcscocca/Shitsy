@@ -1,0 +1,11 @@
+const fs=require('node:fs/promises'),path=require('node:path');
+const {dialog,ipcMain}=require('electron');
+let current=null;
+function validate(raw){if(typeof raw!=='string'||Buffer.byteLength(raw)>64*1024*1024)throw Error('Invalid or oversized project');const p=JSON.parse(raw);if(p.format!=='bitsy2-project'||p.version!==1||typeof p.data!=='string'||!(p.template===null||typeof p.template==='string'))throw Error('Not a Bitsy 2 project');return raw;}
+async function write(file,raw){validate(raw);const temp=file+'.tmp';await fs.writeFile(temp,raw,'utf8');try{await fs.rename(temp,file);}catch(e){await fs.unlink(temp).catch(()=>{});throw e;}}
+async function backup(file){let previous;try{previous=await fs.readFile(file,'utf8');}catch(e){if(e.code==='ENOENT')return;throw e;}const dir=file+'.backups';await fs.mkdir(dir,{recursive:true});await fs.writeFile(path.join(dir,new Date().toISOString().replace(/[:.]/g,'-')+'-'+Math.random().toString(36).slice(2,7)+'.bitsy2'),previous);const files=(await fs.readdir(dir)).filter(x=>x.endsWith('.bitsy2')).sort();for(const f of files.slice(0,-15))await fs.unlink(path.join(dir,f));}
+function install(win){let chain=Promise.resolve();function handle(name,fn){ipcMain.handle('bitsy2:'+name,(event,...args)=>{if(event.sender!==win.webContents||event.senderFrame!==win.webContents.mainFrame)throw Error('Invalid caller');const p=chain.then(()=>fn(...args));chain=p.catch(()=>{});return p;});}
+handle('open',async()=>{const r=await dialog.showOpenDialog(win,{properties:['openFile'],filters:[{name:'Bitsy 2 project',extensions:['bitsy2']}]});if(r.canceled)return null;const file=r.filePaths[0],raw=validate(await fs.readFile(file,'utf8'));current=file;return {raw,name:path.basename(file)};});
+handle('save',async(raw,as)=>{validate(raw);let file=current;if(!file||as){const r=await dialog.showSaveDialog(win,{defaultPath:file||'game.bitsy2',filters:[{name:'Bitsy 2 project',extensions:['bitsy2']}]});if(r.canceled)return null;file=r.filePath;if(!file.toLowerCase().endsWith('.bitsy2'))file+='.bitsy2';}await backup(file);await write(file,raw);current=file;return {name:path.basename(file)};});
+handle('detach',()=>{current=null;});}
+module.exports={install,validate,write,backup};

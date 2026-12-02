@@ -1,0 +1,2 @@
+# Shitsy appearance update
+Install over the working Final Asset Tools build. Close editor before extracting. Open Tools > appearance. Default: Shitsy Dark; choose Shitsy Crimson for red accents. Theme settings use editor localStorage, independent of projects. Theme JSON can be exported and imported. Original Bitsy attribution and license remain in place. This update does not add new game runtime features.

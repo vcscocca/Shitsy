@@ -354,6 +354,8 @@ function PaintTool(canvas, menuElement) {
 				// todo: share with items
 				var dlgId = (drawing.dlg === null) ? drawing.id : drawing.dlg;
 
+				if (Bitsy2Sprites.count(drawing.id) && !confirm("Delete every linked placement of this sprite too?")) return;
+				Bitsy2Sprites.removeChildren(drawing.id);
 				delete sprite[drawing.id];
 
 				deleteUnreferencedDialog(dlgId);
@@ -394,6 +396,7 @@ function PaintTool(canvas, menuElement) {
 	this.menuElement = menuElement;
 
 	this.menuUpdate = function() {
+        if(typeof Bitsy2Assets!=="undefined")Bitsy2Assets.paintMenu(self);
 		if (drawing.type != TileType.Tile && drawing.type != TileType.Avatar) {
 			self.menu.push({ control: "group" });
 			self.menu.push({ control: "label", icon: "blip", description: "blip (sound effect)" });

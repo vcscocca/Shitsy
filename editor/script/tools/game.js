@@ -91,6 +91,8 @@ function makeGameTool() {
 		};
 
 		function updateFileMenu() {
+            if(typeof Bitsy2Projects!=="undefined")Bitsy2Projects.menu(tool);
+            if(typeof ShitsyRelease!=="undefined")ShitsyRelease.menu(tool);
 			tool.menu.push({
 				control: "group",
 				text: ".html", // todo : localize
@@ -176,6 +178,8 @@ function makeGameTool() {
 			refreshGameData();
 			var gameData = serializeWorld();
 
+			// Preserve imported runtime scripts when present.
+			if (Bitsy2.exportHTML(gameData, filenameFromGameTitle() + ".html")) return;
 			// download as html file
 			exporter.exportGame(
 				gameData,
@@ -187,13 +191,22 @@ function makeGameTool() {
 		}
 
 		function importGameFromFile(fileText) {
+			var gamedataImported, runtimeTemplate = fileText;
+			try { gamedataImported = Bitsy2.importHTML(fileText); }
+			catch (e) {
+				// Preserve native legacy import support. Old HTML does not have a replaceable data block.
+				if (!fileText.includes("var exportedGameData")) { alert(e.message); return; }
+				gamedataImported = exporter.importGame(fileText);
+				if (!gamedataImported) { alert(e.message); return; }
+				runtimeTemplate = null;
+			}
 			resetGameData();
-
-			var gamedataImported = exporter.importGame(fileText);
+			Bitsy2.setTemplate(runtimeTemplate);
 			Store.set("game_data", gamedataImported);
 
 			// TODO : is there a better way to handle the global editor update?
 			on_game_data_change();
+			roomTool.menu.update();
 		}
 
 		function exportGameData() {
@@ -221,6 +234,7 @@ function makeGameTool() {
 		}
 
 		function resetGameData() {
+			Bitsy2.setTemplate(null);
 			// todo : can this be moved into file.js?
 			setDefaultGameState();
 

@@ -197,6 +197,7 @@ function makeRoomTool() {
 		}
 
 		function pick(drawing) {
+			drawing = Bitsy2Sprites.master(drawing);
 			if (drawing.type === TileType.Avatar) {
 				on_paint_avatar_ui_update();
 			}
@@ -215,8 +216,15 @@ function makeRoomTool() {
 		}
 
 		function paintAt(drawing, x, y) {
+			var construction = Bitsy2Building.paint(drawing, selectedId, x, y, !prevIsMouseDown);
+			if (construction !== null) return construction;
 			var didPaint = false;
 			var selectedRoom = room[selectedId];
+
+			if (!prevIsMouseDown) {
+				var repeatResult = Bitsy2.paint(drawing, selectedId, x, y);
+				if (repeatResult !== null) return repeatResult;
+			}
 
 			if (drawing.type === TileType.Tile) {
 				if (!prevIsMouseDown) {
@@ -498,6 +506,7 @@ function makeRoomTool() {
 				bitsy.log("draw room grid!");
 				drawGrid(tool.canvasElement, bitsy.MAP_SIZE, getContrastingColor(room[selectedId].pal));
 			}
+			if(didRedrawRoom && typeof Bitsy2Dev!=="undefined")Bitsy2Dev.drawTriggers(tool,selectedId);
 			prevIsGridVisible = isGridVisible;
 		};
 
@@ -599,6 +608,9 @@ function makeRoomTool() {
 				}
 
 				tool.menu.pop({ control: "group" });
+
+				Bitsy2.roomMenu(tool);
+				Bitsy2Building.menu(tool);
 
 				// visibility settings
 				tool.menu.push({ control: "group" });
@@ -730,6 +742,7 @@ function makeRoomTool() {
 			}
 
 			forceRedraw = true;
+			Bitsy2Building.render();
 		};
 
 		tool.add = function() {

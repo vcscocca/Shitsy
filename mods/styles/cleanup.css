@@ -1,0 +1,20 @@
+/* Native editor layout only; never modify game canvas colors or image data. */
+.bitsy-card-main { gap: 4px; box-sizing: border-box; }
+.bitsy-menu-group { gap: 4px; min-width: 0; }
+.bitsy-menu-group[flex-direction="column"] { flex-direction: column; align-items: stretch; }
+details.bitsy-menu-group { display:block; padding:6px; border:1px solid var(--sh-border); border-radius:5px; background:var(--sh-panel); }
+details.bitsy-menu-group:not([open]) > :not(summary) { display:none; }
+details.bitsy-menu-group > summary, .b2-npc-scripts summary, .b2-final-assets summary { cursor:pointer; font-weight:600; padding:4px; color:var(--sh-text); }
+details.bitsy-menu-group[open] > summary { border-bottom:1px solid var(--sh-border); margin-bottom:6px; }
+.bitsy-menu-group button, .bitsy-menu-group label, .b2-events button, .b2-npc-scripts button { max-width:100%; white-space:normal; overflow-wrap:anywhere; }
+.b2-events, .b2-npc-scripts, .b2-final-assets, .b2-dev { box-sizing:border-box; min-width:0; max-width:100%; }
+.b2-events input:not([type=checkbox]), .b2-events select, .b2-npc-scripts select, .b2-final-assets input:not([type=checkbox]) { box-sizing:border-box; max-width:100%; min-width:0; }
+.b2-npc-script-row label { display:flex; flex-wrap:wrap; gap:5px; align-items:center; }
+.b2-npc-script-row select { flex:1 1 100%; }
+.bitsy-thumbnail .bitsy-menu-label { white-space:normal; overflow-wrap:anywhere; line-height:1.25; }
+.bitsy-card-titlebar button { flex-shrink:0; }
+.bitsy-card-title { min-width:0; overflow-wrap:anywhere; }
+#buildingPanelMain .b2-map-viewport { border:1px solid var(--sh-border); }
+.b2-map-viewport svg text { pointer-events:none; }
+.b2-map-hint { line-height:1.4; }
+#aboutInner iframe { min-height:320px; border:0; }

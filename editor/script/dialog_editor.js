@@ -828,6 +828,7 @@ function DialogTool() {
 			"item",
 			localization.GetStringOrFallback("dialog_action_category_item", "item and variable actions")));
 
+		if (typeof Bitsy2NPCActions !== "undefined") { div.appendChild(makeActionCategoryButton("npc", "NPC actions")); div.appendChild(makeActionCategoryButton("player", "player actions")); div.appendChild(makeActionCategoryButton("save", "save actions")); }
 		function makeActionBuilderButton(categoryName, text, createEditorFunc) {
 			var actionBuilderButton = document.createElement("button");
 			actionBuilderButton.classList.add("actionBuilderButton");
@@ -843,6 +844,13 @@ function DialogTool() {
 			return actionBuilderButton;
 		}
 
+        if (typeof Bitsy2NPCActions !== "undefined") {
+            for (const [name,label,desc,args] of Bitsy2NPCActions.actions) {
+                div.appendChild(makeActionBuilderButton(name === "setRoomTile" ? "exit" : ["samSpeak","audioPlay","audioMusic","audioStop"].includes(name) ? "sound" : ["killPlayer","respawnPlayer"].includes(name) ? "player" : ["saveGame","loadSave"].includes(name) ? "save" : "npc",label,function() {
+                    return new FunctionEditor(scriptUtils.CreateFunctionBlock(name,args),parentEditor);
+                }));
+            }
+        }
 		// TODO : localize these too! *** START FROM HERE ***
 		// dialog
 		div.appendChild(
@@ -2554,6 +2562,7 @@ function DialogTool() {
 		}
 	};
 
+	if (typeof Bitsy2NPCActions !== "undefined") Bitsy2NPCActions.describe(functionDescriptionMap);
 	var isHelpTextOn = true;
 
 	function FunctionEditor(node, parentEditor, isInline) {

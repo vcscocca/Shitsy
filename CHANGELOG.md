@@ -1,3 +1,13 @@
+# Shitsy changelog
+
+## 1.0.0-rc.1
+
+Initial Shitsy release candidate: native NPC scripting, reusable sprites, building tools, events and saves, audio, project management, asset tools, custom themes, undo/redo and Windows export.
+
+See mods/docs/RELEASE.md for limitations.
+
+---
+
 ## 8.15
 
 - localization: additions/updates to Spanish translation (José Muñoz)

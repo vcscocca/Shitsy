@@ -8,10 +8,10 @@
 		<meta name="apple-mobile-web-app-capable" content="yes">
 
 		<!-- TITLE -->
-		<title>Bitsy</title>
+		<title>Shitsy</title>
 
 		<!-- APP -->
-		<link rel="icon" type="image/png" href="image/cat5.png">
+		<link rel="icon" type="image/png" href="../mods/assets/shitsy.png">
 		<link rel="apple-touch-icon" href="image/apple-touch-icon.png">
 
 		<!-- STYLES -->
@@ -38,6 +38,7 @@
 		<script src="script/engine/sound.js"></script>
 		<script src="script/engine/font.js"></script>
 		<script src="script/engine/transition.js"></script>
+		<script src="../mods/editor/npc-actions.js"></script>
 		<script src="script/engine/script.js"></script>
 		<script src="script/engine/dialog.js"></script>
 		<script src="script/engine/renderer.js"></script>
@@ -73,7 +74,28 @@
 
 		<!-- FONTS -->
 		<link href="style/googleNunito.css" rel="stylesheet">
-	</head>
+	<link rel="stylesheet" href="../mods/editor/tools.css">
+<script src="../mods/core/template.js"></script>
+<script src="../mods/editor/sprites.js"></script>
+<script src="../mods/runtime/npc.js"></script>
+<script src="../mods/core/npc-export.js"></script>
+<script src="../mods/editor/tools.js"></script>
+<script src="../mods/editor/npc.js"></script>
+<script src="../mods/editor/events.js"></script>
+<script src="../mods/runtime/audio.js"></script>
+<script src="../mods/editor/audio.js"></script>
+<script src="../mods/editor/building.js"></script>
+<script src="../mods/editor/projects.js"></script>
+<script src="../mods/editor/dev.js"></script>
+<script src="../mods/editor/assets.js"></script>
+<script src="../mods/editor/final-assets.js"></script>
+<link rel="stylesheet" href="../mods/styles/appearance.css">
+<script src="../mods/editor/appearance.js"></script>
+<link rel="stylesheet" href="../mods/styles/cleanup.css">
+<script src="../mods/editor/cleanup.js"></script>
+<script src="../mods/editor/history.js"></script>
+<script src="../mods/editor/release.js"></script>
+</head>
  
 	<body onload="start()">
 
@@ -86,9 +108,9 @@
 				<div id="topbarFlexContainer">
 
 					<div id="logoFlexItem">
-						<span title="Bitsy ~ make little worlds ~" id="bitsyLogoTitle">
-							<img id="bitsyLogo" src="image/cat.svg" onclick="window.open('https://www.bitsy.org');" style="cursor: pointer;" />
-							<span id="bitsyTitle" class="localize bitsy_title">Bitsy</span>
+						<span title="Shitsy — Small engine. Big mistakes. A fork of Bitsy." id="bitsyLogoTitle">
+							<svg class="shitsy-theme-logo" role="img" aria-label="Shitsy logo" id="bitsyLogo" onclick="showAbout('../../mods/assets/about-shitsy.html');" style="cursor:pointer;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 8 8" shape-rendering="crispEdges"><g fill="currentColor"><rect x="2" y="2" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="2" y="3" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="1" y="5" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/><rect x="4" y="6" width="1" height="1"/><rect x="5" y="6" width="1" height="1"/></g></svg>
+							<span id="bitsyTitle" >Shitsy</span>
 						</span>
 					</div>
 
@@ -115,6 +137,8 @@
 			</div>
 
 			<div id="toolsPanel">
+<input type="checkbox" value="appearancePanel" id="appearanceCheck" onclick="togglePanelAnimated(event);" autocomplete="off" />
+<label for="appearanceCheck" title="Editor appearance"><span class="bitsy_icon">settings</span> appearance</label>
 
 				<input type="checkbox" value="aboutPanel" id="aboutCheck" onclick="togglePanelAnimated(event);" autocomplete="off" checked/>
 				<label title="show / hide about window" for="aboutCheck">
@@ -122,7 +146,9 @@
 					<span class="localize about_tool_name">about</span>
 				</label>
 
-				<input type="checkbox" value="exitsPanel" id="exitsCheck" onclick="togglePanelAnimated(event);" autocomplete="off" />
+				<input type="checkbox" value="buildingPanel" id="buildingCheck" onclick="togglePanelAnimated(event);" autocomplete="off" />
+                <label for="buildingCheck" title="show / hide building map"><span class="bitsy_icon icon_space_right">shitsy_building</span>building</label>
+                <input type="checkbox" value="exitsPanel" id="exitsCheck" onclick="togglePanelAnimated(event);" autocomplete="off" />
 				<label title="show / hide exits & endings window" for="exitsCheck">
 					<span class="bitsy_icon icon_space_right">exits_endings</span>
 					<span class="localize marker_tool_name">exits & endings</span>
@@ -168,8 +194,14 @@
 
 		<div id="editorWindow" onmousewheel="blockScrollBackpage(event);">
 			<div id="editorContent">
+<div id="appearancePanel" class="bitsy-card bitsy-card-m bitsy-workbench-item" style="display:none">
+<div class="bitsy-card-titlebar"><span class="bitsy_icon">settings</span><span class="bitsy-card-title" onmousedown="grabCard(event);">appearance</span><button class="bitsy-card-close-button" onclick="hidePanel('appearancePanel');"><span class="bitsy_icon">close</span></button></div><div class="bitsy-card-main" id="shitsyAppearance"></div></div>
 
-				<div id="aboutPanel" class="bitsy-card bitsy-card-m bitsy-workbench-item">
+				<div id="buildingPanel" class="bitsy-card bitsy-card-l bitsy-workbench-item" style="display:none">
+                    <div class="bitsy-card-titlebar"><span class="bitsy_icon">shitsy_building</span><span class="bitsy-card-title" onmousedown="grabCard(event);">building map</span><button class="bitsy-card-close-button" onclick="hidePanel('buildingPanel');"><span class="bitsy_icon">close</span></button></div>
+                    <div id="buildingPanelMain" class="bitsy-card-main"></div>
+                </div>
+                <div id="aboutPanel" class="bitsy-card bitsy-card-m bitsy-workbench-item">
 					<div class="bitsy-card-titlebar">
 						<span class="bitsy_icon">about</span>
 
@@ -258,7 +290,7 @@
 						<div id="noMarkerMessage" class="controlBox">
 							<div style="display: flex; flex-direction: row; margin-bottom: 10px;">
 								<span id="spacer" style="flex-grow: 1;"></span>
-								<img src="image/cat.svg" height="64px" width="64px" />
+								<svg class="shitsy-theme-logo" role="img" aria-label="Shitsy logo" width="64" height="64" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 8 8" shape-rendering="crispEdges"><g fill="currentColor"><rect x="2" y="2" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="2" y="3" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="1" y="5" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/><rect x="4" y="6" width="1" height="1"/><rect x="5" y="6" width="1" height="1"/></g></svg>
 								<span id="spacer" style="flex-grow: 1;"></span>
 							</div>
 							<span class="localize marker_tool_empty">There are no exits or endings in this room yet! You can add one with this tool. :)</span>
@@ -474,12 +506,14 @@
 							</label>
 
 							<input type="radio" name="paint mode" value="item" onclick="on_paint_item();" id="paintOptionItem">
-							<label title="edit items: things the player can pick up" for="paintOptionItem" class="right">
+							<label title="edit items: things the player can pick up" for="paintOptionItem" class="middle">
 								<span class="bitsy_icon icon_space_right">item</span>
 								<span class="localize item_label">item</span>
 							</label>
 							
-						</form>
+						<input type="radio" name="paint mode" value="npc" onclick="Bitsy2NPCEditor.open();" id="paintOptionNPC">
+<label title="edit NPC artwork" for="paintOptionNPC" class="right"><span class="bitsy_icon icon_space_right">shitsy_npc</span>NPC</label>
+</form>
 
 						<div id="paintNavigationControls" class="navControl">
 							<!-- name -->
